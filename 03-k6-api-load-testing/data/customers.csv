@@ -1,0 +1,10 @@
+customer,maxCaloriesPerSlice,mustBeVegetarian,excludedIngredients,minNumberOfToppings,maxNumberOfToppings,stars
+anna,1000,false,,2,5,5
+bohdan,800,true,,2,4,4
+olena,1000,false,Prosciutto,2,5,5
+taras,700,true,Zucchini,1,3,3
+iryna,1000,false,Olive oil|Prosciutto,3,6,5
+mykola,900,true,Mozzarella fior di latte,2,4,2
+sofia,1000,false,San Marzano tomatoes,2,5,4
+dmytro,800,false,,1,3,1
+oksana,1000,false,San Marzano tomatoes,3,3,5

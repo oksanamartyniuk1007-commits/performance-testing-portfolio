@@ -1,0 +1,18 @@
+# k6 generated output
+03-k6-api-load-testing/results/*
+!03-k6-api-load-testing/results/.gitkeep
+*.jtl
+raw*.json
+raw*.csv
+
+# Build output
+target/
+node_modules/
+.mvn/wrapper/*.jar
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

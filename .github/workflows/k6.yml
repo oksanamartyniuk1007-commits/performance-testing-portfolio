@@ -1,0 +1,54 @@
+name: k6 performance gate
+
+# Smoke test on every push / pull request; any test and profile on demand.
+# A violated threshold makes k6 exit with code 99, so the job fails and the PR is blocked.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test to run'
+        type: choice
+        options: [smoke, load, data-driven, scenarios, test-types]
+        default: smoke
+      type:
+        description: 'Profile for test-types (smoke/load/stress/spike/soak/breakpoint)'
+        default: smoke
+      sla_p95:
+        description: 'SLA p95, ms'
+        default: '800'
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 03-k6-api-load-testing
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: grafana/setup-k6-action@v1
+
+      - name: Run k6
+        run: >
+          k6 run
+          -e SLA_P95=${{ inputs.sla_p95 || '800' }}
+          -e TYPE=${{ inputs.type || 'smoke' }}
+          tests/${{ inputs.test || 'smoke' }}.test.js
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-results
+          path: 03-k6-api-load-testing/results/
+
+      - name: Job summary
+        if: always()
+        run: cat results/*-summary.md >> "$GITHUB_STEP_SUMMARY" || true
