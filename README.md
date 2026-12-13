@@ -36,6 +36,6 @@ I plan, script, run and analyze load tests, and I write reports that answer the 
 
 ## Contact
 
-- LinkedIn: _add link_
-- Email: _add email_
+- LinkedIn: https://www.linkedin.com/in/oksana-martyniuk-qa/
+- Email: oksanamartyniuk1007@gmail.com
 - Upwork / Fiverr: _add profile links_
